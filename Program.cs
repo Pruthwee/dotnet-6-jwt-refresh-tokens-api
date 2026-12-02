@@ -22,6 +22,9 @@ var builder = WebApplication.CreateBuilder(args);
     // configure DI for application services
     services.AddScoped<IJwtUtils, JwtUtils>();
     services.AddScoped<IUserService, UserService>();
+
+    // health check endpoint for container orchestration probes
+    services.AddHealthChecks();
 }
 
 var app = builder.Build();
@@ -56,7 +59,9 @@ using (var scope = app.Services.CreateScope())
     // custom jwt auth middleware
     app.UseMiddleware<JwtMiddleware>();
 
+    app.MapHealthChecks("/health");
+
     app.MapControllers();
 }
 
-app.Run("http://localhost:4000");
+app.Run();
