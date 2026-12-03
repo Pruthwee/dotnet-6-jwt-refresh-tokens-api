@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dotnetcontwithblock-service
+  namespace: dotnetcontwithblock
+  labels:
+    app: dotnetcontwithblock
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: dotnetcontwithblock

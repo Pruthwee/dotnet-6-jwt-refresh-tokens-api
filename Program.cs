@@ -13,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
  
     services.AddDbContext<DataContext>();
     services.AddCors();
+    services.AddHealthChecks();
     services.AddControllers()
         .AddJsonOptions(x => x.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull);
 
@@ -57,6 +58,9 @@ using (var scope = app.Services.CreateScope())
     app.UseMiddleware<JwtMiddleware>();
 
     app.MapControllers();
+
+    app.MapHealthChecks("/health");
 }
 
-app.Run("http://localhost:4000");
+// listening address comes from ASPNETCORE_URLS (set in the container to http://+:8080)
+app.Run();

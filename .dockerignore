@@ -1,0 +1,15 @@
+bin/
+obj/
+.git/
+*.md
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+launchSettings.json
+kubernetes/
+scripts/
+docs/
+docker-compose.yml
+Dockerfile
