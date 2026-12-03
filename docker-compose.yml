@@ -1,0 +1,16 @@
+services:
+  dotnetblocker:
+    image: dotnetblocker:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - AppSettings__Secret=${APPSETTINGS__SECRET:?set APPSETTINGS__SECRET}
+      - AppSettings__RefreshTokenTTL=${APPSETTINGS__REFRESHTOKENTTL:-2}
+    volumes:
+      - ./logs:/app/logs
+      - ./appsettings.json:/app/appsettings.json:ro
